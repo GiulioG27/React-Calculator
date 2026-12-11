@@ -1,16 +1,28 @@
-# React + Vite
+﻿# Row Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React calculator built for a frontend interview exercise. Add a row for each number, choose whether to add or subtract it, and see the total update as you edit. Disable a row to exclude it from the total without losing its value, or delete it to remove it entirely.
 
-Currently, two official plugins are available:
+| Operation | Value | Included |
+| --------- | ----: | -------- |
+| Add       |    12 | Yes      |
+| Subtract  |     5 | Yes      |
+| Add       |    20 | No       |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Result: 7**
 
-## React Compiler
+## How it works
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The app keeps the rows in React state. Each row has an ID, a sign, a value, and an enabled or disabled status. The calculator derives the total from the enabled rows on each render, so editing, toggling, and deleting rows all update the same calculation.
 
-## Expanding the ESLint configuration
+Built with React, Vite, and Bootstrap.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+From the project directory, with Node.js 24 and npm installed:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`. If PowerShell blocks the npm script, use `npm.cmd` in place of `npm`.
